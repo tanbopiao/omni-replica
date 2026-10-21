@@ -115,7 +115,8 @@ class GlobalPublisher:
     def _create_gitee(self, token, user):
         import urllib.request
         import urllib.error
-        url = ("https://gitee.com/api/v5/repos?access_token=" + token)
+        # Gitee 建仓端点为 /api/v5/user/repos（非 /repos，404）
+        url = ("https://gitee.com/api/v5/user/repos?access_token=" + token)
         body = json.dumps({
             "name": self.repo_name, "description": self.description,
             "private": False, "auto_init": False,
