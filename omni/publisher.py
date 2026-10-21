@@ -152,7 +152,8 @@ class GlobalPublisher:
     def _create_atomgit(self, token):
         import urllib.request
         import urllib.error
-        url = ("https://atomgit.com/api/v5/repos?access_token=" + token)
+        # AtomGit 建仓端点为 /api/v5/user/repos（非 /repos，404）
+        url = ("https://atomgit.com/api/v5/user/repos?access_token=" + token)
         body = json.dumps({
             "name": self.repo_name, "description": self.description,
             "private": False}).encode()
