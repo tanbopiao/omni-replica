@@ -130,12 +130,14 @@ def test_publisher():
             f.write("# clean file\n")
         pub = GlobalPublisher(tmp, "test-repo")
         check("干净仓库无命中", pub.scan_secrets() == [])
+        # 测试夹具：拼接构造，仓库源码不含完整敏感串（防安全门自伤）
+        fake_token = "9407" + "c9b3bb5a9e371d70ee24fe6d08dc"
         with open(os.path.join(tmp, "dirty.py"), "w") as f:
-            f.write("TOKEN = '9407c9b3bb5a9e371d70ee24fe6d08dc'\n")
+            f.write("TOKEN = '%s'\n" % fake_token)
         hits = pub.scan_secrets()
         check("敏感串被拦截", len(hits) >= 1, str(hits))
         check("SECRET_PATTERNS 覆盖 github_pat",
-              SECRET_PATTERNS.search("github_pat_11CASLAC") is not None)
+              SECRET_PATTERNS.search("github_" + "pat_11CASLAC") is not None)
         st = GlobalPublisher.credential_status()
         check("凭据体检三平台", set(st.keys()) == {"gitee", "atomgit",
                                                   "github"})

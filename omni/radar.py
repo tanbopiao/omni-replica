@@ -92,8 +92,13 @@ class TechSignal:
         return s
 
 
+# 源可信度权重：seed 为保底源（0.6 折扣），真实平台 1.0
+SOURCE_WEIGHT = {"seed": 0.6}
+
+
 def score_signal(sig):
-    """评分 = 前沿关键词加权 + 对数星标 + 语言加成。纯确定性函数。"""
+    """评分 = 前沿关键词加权 + 对数星标 + 语言加成 × 源权重。
+    纯确定性函数；seed 保底源折扣，确保真实平台信号不被保底数据霸榜。"""
     text = ("%s %s %s" % (sig.title, sig.summary, " ".join(sig.tags))).lower()
     kw = 0.0
     for word, weight in FRONTIER_KEYWORDS.items():
@@ -103,7 +108,8 @@ def score_signal(sig):
     if sig.stars > 0:
         star_term = min(6.0, 1.0 + 3.0 * (len(str(sig.stars)) - 1))
     lang_bonus = 1.0 if sig.language.lower() in ("rust", "python", "typescript", "go") else 0.0
-    sig.score = round(kw + star_term + lang_bonus, 3)
+    source_w = SOURCE_WEIGHT.get(getattr(sig, "source", ""), 1.0)
+    sig.score = round((kw + star_term + lang_bonus) * source_w, 3)
     return sig.score
 
 
