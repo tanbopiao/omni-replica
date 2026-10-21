@@ -45,7 +45,9 @@ class GlobalPublisher:
 
     # ---- 安全门 ----
     def scan_secrets(self):
-        """递归扫描仓库敏感串。命中返回清单，否则空列表。"""
+        """递归扫描仓库敏感串。命中返回清单，否则空列表。
+        自排除：本文件（模式定义处）与测试夹具不算内容泄露。"""
+        self_file = os.path.abspath(__file__)
         hits = []
         for dirpath, dirnames, filenames in os.walk(self.repo_dir):
             dirnames[:] = [d for d in dirnames
@@ -53,6 +55,8 @@ class GlobalPublisher:
                                         "omni_workspace")]
             for fn in filenames:
                 p = os.path.join(dirpath, fn)
+                if os.path.abspath(p) == self_file:
+                    continue
                 try:
                     with open(p, "r", encoding="utf-8",
                               errors="ignore") as f:

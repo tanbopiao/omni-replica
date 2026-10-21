@@ -20,6 +20,7 @@ ANCHOR = "Ω₀⊂⊙∞⊂Ω"
 DID = "DID-BR-000002"
 
 KERNEL_CAP_DIR = r"C:/Users/4906/.zongyuan_root/core/capabilities"
+KERNEL_REPLICA_DIR = os.path.join(KERNEL_CAP_DIR, "omni_replicas")
 KERNEL_AUDIT = r"C:/Users/4906/.zongyuan_root/logs/deploy_audit.jsonl"
 
 
@@ -49,7 +50,9 @@ class KernelDeployer:
     """本地内核部署器。"""
 
     def __init__(self, target_dir=None, audit_path=None):
-        self.target_dir = target_dir or KERNEL_CAP_DIR
+        # 默认落点：capabilities/omni_replicas 子目录（低侵入，
+        # 不与 KCRR 四组件混置；复刻产物是演示性资产）
+        self.target_dir = target_dir or KERNEL_REPLICA_DIR
         self.audit_path = audit_path or KERNEL_AUDIT
 
     def _audit(self, rec):
@@ -99,10 +102,11 @@ class KernelDeployer:
         return rec
 
     def deploy_dir(self, src_dir, layer_note="L2"):
-        """部署整个产物目录（每文件独立门禁 + .LAYER 标记）。"""
+        """部署整个产物目录（入口文件独立门禁；test_ 桩不进内核）。
+        测试桩属开发期资产，内核 capabilities 只收入口实现。"""
         records = []
         for fn in sorted(os.listdir(src_dir)):
-            if not fn.endswith(".py"):
+            if not fn.endswith(".py") or fn.startswith("test_"):
                 continue
             records.append(self.deploy_file(os.path.join(src_dir, fn)))
         layer_file = os.path.join(self.target_dir, ".LAYER")

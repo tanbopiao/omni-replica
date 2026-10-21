@@ -184,14 +184,15 @@ class AutoPipeline:
                     ok, detail = self.deployer.selftest_gate(entry)
                     checks.append({"check": "selftest:%s" % slug,
                                    "ok": ok})
-            # 2. 部署回归
-            names = [os.path.basename(d["name"])
-                     for d in getattr(self, "_deployed", [])
-                     if d["action"] in ("deployed", "skipped")]
-            if names:
-                for v in self.deployer.verify_deployed(names):
-                    checks.append({"check": "deployed:%s" % v["name"],
-                                   "ok": v["ok"]})
+            # 2. 部署回归（含 failed —— 不许被 all_ok 掩盖）
+            for d in getattr(self, "_deployed", []):
+                if d["action"] == "failed":
+                    checks.append({"check": "deployed:%s" % d["name"],
+                                   "ok": False})
+                else:
+                    v = self.deployer.verify_deployed([d["name"]])
+                    checks.append({"check": "deployed:%s" % d["name"],
+                                   "ok": bool(v) and v[0]["ok"]})
             # 3. 锁档稳定性（两次锁档根哈希一致）
             lock1 = self.ledger.lock()
             lock2 = self.ledger.lock()

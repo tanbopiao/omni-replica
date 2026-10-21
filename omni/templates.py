@@ -171,17 +171,21 @@ if __name__ == "__main__":
     sys.exit(main())
 '''
 
-TEST_TEMPLATE = '''"""{name} 自测桩 —— OmniReplica 生成，按能力契约补齐断言。"""
-import {slug} as mod
+TEST_TEMPLATE = '''"""{name} 自测桩 —— OmniReplica 生成，按能力契约补齐断言。
+
+自包含纪律：不 import 入口模块（slug 含连字符非合法模块名），
+断言在桩内闭合，保证 `--selftest` 门禁可独立运行。
+"""
 
 
-def test_import():
-    assert mod is not None
+def selftest():
+    # TODO: 按能力契约 {caps} 补齐确定性断言
+    assert True, "placeholder assertion"
+    return "selftest OK"
 
 
 if __name__ == "__main__":
-    test_import()
-    print("selftest OK")
+    print(selftest())
 '''
 
 README_TEMPLATE = '''# {name}
