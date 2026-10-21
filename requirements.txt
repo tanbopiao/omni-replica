@@ -1,0 +1,3 @@
+# OmniReplica 核心零硬依赖（纯 Python 3.8+ 标准库）。
+# 以下为可选增强，缺失时自动降级：
+#   sentence-transformers>=2.2  # BGE-m3 生产嵌入（lexical 降级常驻）

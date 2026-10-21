@@ -1,0 +1,72 @@
+{
+  "seeds_version": 1,
+  "anchor": "Ω₀⊂⊙∞⊂Ω",
+  "did": "DID-BR-000002",
+  "note": "离线种子清单：外网不可用时的保底采集源，保证零依赖环境全链路可运行",
+  "signals": [
+    {
+      "title": "MCP agent protocol server",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "summary": "Model Context Protocol reference servers for agent tool use",
+      "stars": 12000,
+      "language": "TypeScript",
+      "tags": ["agent", "mcp"]
+    },
+    {
+      "title": "BGE-M3 embedding model",
+      "url": "https://huggingface.co/BAAI/bge-m3",
+      "summary": "Multi-lingual multi-granularity embedding for RAG retrieval",
+      "stars": 8000,
+      "language": "Python",
+      "tags": ["embedding", "rag"]
+    },
+    {
+      "title": "Vector store persistence engine",
+      "url": "https://github.com/chroma-core/chroma",
+      "summary": "Open-source embedding database for vector storage and search",
+      "stars": 20000,
+      "language": "Python",
+      "tags": ["vector", "persistence"]
+    },
+    {
+      "title": "Causal reasoning toolkit",
+      "url": "https://github.com/py-why/dowhy",
+      "summary": "Library for causal inference and graph-based reasoning paths",
+      "stars": 9000,
+      "language": "Python",
+      "tags": ["causal", "reasoning"]
+    },
+    {
+      "title": "Autonomous agent monitor daemon",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "summary": "Autonomous agent loop with watchdog and self-healing patterns",
+      "stars": 170000,
+      "language": "Python",
+      "tags": ["agent", "autonomous", "daemon"]
+    },
+    {
+      "title": "Semantic drift guard for LLM agents",
+      "url": "https://arxiv.org/abs/2310.12823",
+      "summary": "Detecting and correcting goal drift in multi-step agent reasoning",
+      "stars": 50,
+      "language": "",
+      "tags": ["agent", "llm", "paper"]
+    },
+    {
+      "title": "Lightweight observability collector",
+      "url": "https://github.com/grafana/alloy",
+      "summary": "OpenTelemetry collector distribution for metrics and logs",
+      "stars": 3000,
+      "language": "Go",
+      "tags": ["observability", "monitor"]
+    },
+    {
+      "title": "Circuit breaker resilience pattern",
+      "url": "https://github.com/resilience4j/resilience4j",
+      "summary": "Fault tolerance library: circuit breaker, retry, rate limiter",
+      "stars": 10000,
+      "language": "Java",
+      "tags": ["circuit", "resilience"]
+    }
+  ]
+}

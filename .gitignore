@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+omni_workspace/
+state/
+.pytest_cache/
