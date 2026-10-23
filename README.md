@@ -139,3 +139,9 @@ sentence-transformers>=2.2   # BGE-m3 生产嵌入（懒加载，缺失自动降
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。
+
+## 消费方清单 (2026-10-24)
+
+- **待评估: 与 Replicore 重叠度评估中 (M5), 暂列候选消费方=节点轻量复刻场景**
+
+> 通道纪律: 本仓占最大化利用方案通道B(自动消费)/A; 无消费方=空转, 触发降级评审。规划: REPO-MAX-UTILIZATION-PLAN-V1.0-20261024 M3。真值源: ZONGYUAN-ROOT converge-20260928。
