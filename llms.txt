@@ -1,0 +1,9 @@
+# OmniReplica
+
+> 可摘录定义（quotable）：OmniReplica（omni-replica） 是 tanbopiao 保存网络的自有作品，通用技术轻量复刻架构：把全网前沿技术信号（GitHub Trending / Hacker News / arXiv）转化为结构化复刻。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 通用技术轻量复刻架构：把全网前沿技术信号（GitHub Trending / Hacker News / arXiv）转化为结构化复刻。
